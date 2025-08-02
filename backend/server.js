@@ -1,3 +1,6 @@
+import dotenv from "dotenv";
+dotenv.config();
+
 import express from "express";
 import cors from "cors";
 import { connectToMongodb } from "./config/mongodb.js"; // Add `.js` at the end for ES modules
@@ -6,10 +9,6 @@ import connectCloudinary from "./config/cloudinary.js";
 import adminRouter from "./routes/adminRoute.js";
 import doctorRouter from "./routes/doctorRoute.js";
 import userRouter from "./routes/userRoute.js";
-
-import dotenv from "dotenv";
-
-dotenv.config();
 
 // app config
 const app = express();

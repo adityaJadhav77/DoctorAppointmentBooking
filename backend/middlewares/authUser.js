@@ -4,22 +4,27 @@ import jwt from "jsonwebtoken";
 
 const authUser = async (req, res, next) => {
   try {
-    const { token } = req.headers;
+    const authHeader = req.headers.authorization;
 
-    if (!token) {
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return res.json({
-        sucess: false,
-        message: "Not  Authorized Login Again",
+        success: false,
+        message: "Not Authorized Login Again",
       });
     }
 
-    const token_decode = jwt.verify(token, process.env.JWT_SECRET);
+    const token = authHeader.split(" ")[1];
 
+    if (!process.env.JWT_SECRET) {
+      throw new Error("JWT_SECRET not defined in environment");
+    }
+
+    const token_decode = jwt.verify(token, process.env.JWT_SECRET);
     req.body.userId = token_decode.id;
 
     next();
   } catch (error) {
-    res.json({ sucess: false, message: error.message });
+    res.json({ success: false, message: error.message });
   }
 };
 
